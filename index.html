@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Security Governance Model · Slide Blueprint</title>
+  <!-- Font Awesome 5 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f5fc 100%);
+      font-family: 'Segoe UI', 'Calibri', 'Roboto', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    /* subtle curved shape (transparent) */
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: #a0bcdb;
+      opacity: 0.08;
+      border-radius: 80% 80% 0 0 / 50px 50px 0 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slide-canvas {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      width: 100%;
+      background: transparent;
+      padding: 24px;          /* ≈0.5" safe margin */
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0,20,50,0.25);
+    }
+
+    .slide-content {
+      width: 100%;
+    }
+
+    /* ------ TITLE ZONE (height ~14%) ------ */
+    .title-zone {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .main-title {
+      font-weight: 600;
+      font-size: 44px;
+      color: #1F5DA8;               /* deep executive blue */
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .sub-title {
+      font-weight: 400;
+      font-size: 22px;
+      color: #1F5DA8;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    .title-divider {
+      width: 70%;
+      margin: 16px auto 0 auto;
+      border-bottom: 2px solid #1F5DA8;
+    }
+
+    /* ------ 3-COLUMN CARD GRID (governance panels) ------ */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 32px 0 40px 0;
+    }
+
+    /* base card */
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 12px 24px -10px rgba(0, 30, 60, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: 0.2s;
+    }
+
+    /* gradient headers */
+    .card-header {
+      padding: 18px 16px 14px 16px;
+      min-height: 80px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.3rem;
+      line-height: 1.2;
+    }
+
+    .card-left .card-header {
+      background: linear-gradient(145deg, #1F5DA8, #0E3E78);
+    }
+    .card-center .card-header {
+      background: linear-gradient(145deg, #6A4ACF, #4B2EA8);
+    }
+    .card-right .card-header {
+      background: linear-gradient(145deg, #2E8B57, #1F6E45);
+    }
+
+    /* icon zone (subtle) */
+    .card-icon {
+      background: white;
+      border: 1px solid #D9E2F3;
+      border-radius: 14px;
+      margin: 18px 16px 12px 16px;
+      padding: 14px 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .card-icon i {
+      font-size: 2.4rem;
+      color: #1F5DA8;
+      filter: drop-shadow(0 2px 4px rgba(0,40,80,0.1));
+    }
+
+    .card-center .card-icon i {
+      color: #4B2EA8;
+    }
+    .card-right .card-icon i {
+      color: #1F6E45;
+    }
+
+    /* card body content */
+    .card-content {
+      padding: 0 16px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .capabilities ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .capabilities li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: #1F2A44;
+    }
+
+    .capabilities li i {
+      font-size: 0.55rem;
+      margin-top: 6px;
+      color: inherit;
+    }
+
+    .card-left .capabilities li i { color: #1F5DA8; }
+    .card-center .capabilities li i { color: #6A4ACF; }
+    .card-right .capabilities li i { color: #2E8B57; }
+
+    .meta-block {
+      background: #F8FAFE;
+      padding: 12px 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      border-left: 4px solid transparent;
+    }
+
+    .card-left .meta-block { border-left-color: #1F5DA8; background: #F4F8FE; }
+    .card-center .meta-block { border-left-color: #6A4ACF; background: #F6F3FE; }
+    .card-right .meta-block { border-left-color: #2E8B57; background: #F3FBF7; }
+
+    .meta-item {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .meta-item strong {
+      font-weight: 600;
+      color: #1E2F4A;
+      min-width: 105px;
+      font-size: 0.85rem;
+    }
+    .meta-item span {
+      color: #2c3e5c;
+    }
+    .platform-badge {
+      display: inline-block;
+      background: rgba(0,0,0,0.02);
+      border-radius: 30px;
+      padding: 4px 10px;
+      margin: 0 4px 4px 0;
+      border: 1px solid #D0DDEB;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .role-tag {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #5f6f86;
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 40px;
+      border: 1px solid #E0E9F2;
+      text-align: center;
+    }
+
+    /* ------ CONTROL AUTHORITY STRIP (center bottom) ------ */
+    .control-strip {
+      background: white;
+      border: 1px solid #D9E2F3;
+      border-radius: 28px;
+      padding: 16px 28px;
+      margin: 20px 0 24px 0;
+      box-shadow: 0 8px 18px -8px rgba(0,20,40,0.12);
+    }
+
+    .strip-row {
+      display: flex;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #E6EEF8;
+    }
+    .strip-row:last-child {
+      border-bottom: none;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      margin-right: 24px;
+    }
+    .dot-blue { background: #1F5DA8; }
+    .dot-purple { background: #6A4ACF; }
+    .dot-green { background: #2E8B57; }
+
+    .function {
+      flex: 2.2;
+      font-weight: 500;
+      color: #1F2A44;
+      font-size: 1.1rem;
+    }
+    .authority {
+      flex: 2;
+      background: #F0F6FD;
+      padding: 6px 14px;
+      border-radius: 40px;
+      text-align: center;
+      font-weight: 600;
+      color: #1F4E79;
+      border: 1px solid #D9E2F3;
+      letter-spacing: 0.2px;
+    }
+    .authority i {
+      margin-right: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* ------ LEGEND (bottom row) & MESSAGE STRIP ------ */
+    .legend-section {
+      background: white;
+      border: 1px solid #D9E2F3;
+      border-radius: 22px;
+      padding: 16px 28px;
+      margin: 20px 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .legend-items {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+    .legend-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+    }
+    .legend-dot.blue { background: #1F5DA8; }
+    .legend-dot.purple { background: #6A4ACF; }
+    .legend-dot.green { background: #2E8B57; }
+
+    .mapping-line {
+      color: #4a6382;
+      font-style: italic;
+      border-left: 2px solid #D9E2F3;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .executive-message {
+      background: #EAF1FB;
+      border-radius: 40px;
+      padding: 18px 28px;
+      margin: 8px 0 0 0;
+      text-align: center;
+      font-weight: 500;
+      color: #1F2A44;
+      border: 1px solid #C7D9F0;
+      box-shadow: 0 4px 10px rgba(0,30,70,0.05);
+      font-size: 1.1rem;
+    }
+    .executive-message i {
+      color: #1F5DA8;
+      margin-right: 8px;
+    }
+
+    /* fine tuning */
+    .attribution {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #7A8CA8;
+      margin-top: 24px;
+    }
+    .card-content .meta-item:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-canvas">
+    <div class="slide-content">
+
+      <!-- TITLE ZONE (top) -->
+      <div class="title-zone">
+        <h1 class="main-title">AI Security Governance Model</h1>
+        <h2 class="sub-title">Who Defines Controls vs Who Operates Within Them</h2>
+        <div class="title-divider"></div>
+        <p style="color:#1F5DA8; font-weight:400; margin-top:6px; font-size:1.1rem;">Security authority determines AI risk posture.</p>
+      </div>
+
+      <!-- THREE GOVERNANCE PANELS -->
+      <div class="card-grid">
+        <!-- LEFT PANEL — Enterprise Security Authority (blue) -->
+        <div class="card card-left">
+          <div class="card-header">Enterprise Security Authority</div>
+          <div class="card-icon">
+            <i class="fas fa-shield-alt"></i>
+            <i class="fas fa-sitemap"></i>
+            <i class="fas fa-eye"></i>
+          </div>
+          <div class="card-content">
+            <div class="capabilities">
+              <ul>
+                <li><i class="fas fa-circle"></i> Define AI usage policies</li>
+                <li><i class="fas fa-circle"></i> Configure data protection boundaries</li>
+                <li><i class="fas fa-circle"></i> Approve tool access and execution rights</li>
+                <li><i class="fas fa-circle"></i> Set monitoring and audit standards</li>
+              </ul>
+            </div>
+            <div class="meta-block">
+              <div class="meta-item"><strong>Control Scope</strong> <span>Organization-wide governance enforcement</span></div>
+              <div class="meta-item"><strong>Platform Mapping</strong> 
+                <span><span class="platform-badge">Microsoft Defender for Cloud</span> <span class="platform-badge">Microsoft Purview</span> <span class="platform-badge">Microsoft Entra ID</span></span>
+              </div>
+              <div class="role-tag">Security leadership / platform governance team</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER PANEL — Secure AI Engineering Authority (purple) -->
+        <div class="card card-center">
+          <div class="card-header">Secure AI Engineering Authority</div>
+          <div class="card-icon">
+            <i class="fas fa-robot"></i>
+            <i class="fas fa-code-branch"></i>
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <div class="card-content">
+            <div class="capabilities">
+              <ul>
+                <li><i class="fas fa-circle"></i> Implement prompt governance</li>
+                <li><i class="fas fa-circle"></i> Integrate runtime security controls</li>
+                <li><i class="fas fa-circle"></i> Deploy monitored AI workflows</li>
+                <li><i class="fas fa-circle"></i> Configure policy-aware tool integrations</li>
+              </ul>
+            </div>
+            <div class="meta-block">
+              <div class="meta-item"><strong>Control Scope</strong> <span>System-level enforcement architecture</span></div>
+              <div class="meta-item"><strong>Platform Mapping</strong>
+                <span><span class="platform-badge">Azure AI Content Safety</span> <span class="platform-badge">Secure orchestration layer</span> <span class="platform-badge">Policy middleware</span></span>
+              </div>
+              <div class="role-tag">AI platform engineers / solution architects</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL — Business AI Operators (green) -->
+        <div class="card card-right">
+          <div class="card-header">Business AI Operators</div>
+          <div class="card-icon">
+            <i class="fas fa-users"></i>
+            <i class="fas fa-chart-line"></i>
+            <i class="fas fa-check-double"></i>
+          </div>
+          <div class="card-content">
+            <div class="capabilities">
+              <ul>
+                <li><i class="fas fa-circle"></i> Use AI within defined policies</li>
+                <li><i class="fas fa-circle"></i> Execute approved workflows</li>
+                <li><i class="fas fa-circle"></i> Access governed data</li>
+                <li><i class="fas fa-circle"></i> Operate monitored AI services</li>
+              </ul>
+            </div>
+            <div class="meta-block">
+              <div class="meta-item"><strong>Control Scope</strong> <span>Policy-bound usage only</span></div>
+              <div class="meta-item"><strong>Role Interpretation</strong> <span>Business users / operational teams</span></div>
+              <div style="margin-top:8px;"><i class="fas fa-arrow-right" style="color:#2E8B57;"></i>  Operate AI within guardrails</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROL AUTHORITY STRIP (three-tier relationship) -->
+      <div class="control-strip">
+        <div class="strip-row">
+          <div class="color-dot dot-blue"></div>
+          <div class="function">Define Security Policies</div>
+          <div class="authority"><i class="fas fa-shield-alt"></i> Enterprise Security Authority</div>
+        </div>
+        <div class="strip-row">
+          <div class="color-dot dot-purple"></div>
+          <div class="function">Implement Controls</div>
+          <div class="authority"><i class="fas fa-cogs"></i> Secure AI Engineering</div>
+        </div>
+        <div class="strip-row">
+          <div class="color-dot dot-green"></div>
+          <div class="function">Operate AI Safely</div>
+          <div class="authority"><i class="fas fa-user-check"></i> Business Operators</div>
+        </div>
+      </div>
+
+      <!-- LEGEND (bottom) + mapping line + executive message -->
+      <div class="legend-section">
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot blue"></span> Security Authority (defines risk posture)</div>
+          <div class="legend-item"><span class="legend-dot purple"></span> Engineering Authority (implements protection)</div>
+          <div class="legend-item"><span class="legend-dot green"></span> Business Operator (uses AI within controls)</div>
+        </div>
+        <div class="mapping-line">
+          <i class="fas fa-long-arrow-alt-right" style="color:#1F5DA8;"></i> Security policy = enterprise control domain · AI engineering = enforcement layer · AI usage = governed capability
+        </div>
+      </div>
+
+      <!-- EXECUTIVE MESSAGE STRIP -->
+      <div class="executive-message">
+        <i class="fas fa-gem"></i> AI security is enforced through authority separation — governance defines risk, engineering enforces protection, business operates safely.
+      </div>
+
+     </div> <!-- slide-content -->
+  </div> <!-- slide-canvas -->
+</body>
+</html>
